@@ -1,27 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #0a0e1a;
+  --surface: #131826;
+  --surface-deep: #1a2030;
+  --ink: #e8eaf0;
+  --ink-mid: #8089a0;
+  --cell-bg: #1a2030;
+  --cell-border: #2a3045;
+  --accent: #00ff88;
+  --match: #00ff88;
+  --match-strong: #00ff88;
+  --miss: #ff3355;
+  --close: #2a2510;
+  --close-border: #5a4520;
+  --close-text: #ffb84a;
+  --teammate: #1a1530;
+  --teammate-border: #6a4dff;
+  --teammate-text: #b8a7ff;
+  --display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --body: 'JetBrains Mono', 'Courier New', monospace;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+@keyframes rowReveal {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cellFlip {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+
+@keyframes bannerSlide {
+  0% { opacity: 0; transform: scaleY(0.7); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
